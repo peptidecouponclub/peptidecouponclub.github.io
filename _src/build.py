@@ -311,7 +311,7 @@ for _g in G2:
     _e=_X.get(_g["slug"])
     if _e: _g["secs"]=_g["secs"]+_e["secs"]; _g["faq"]=_g["faq"]+_e["faq"]
 G2.extend(_NEW)
-_LINKS={"how-to-compare-peptide-prices-per-mg":["peptide-buying-glossary"],"how-to-read-a-peptide-coa":["how-to-verify-a-peptide-vendors-lab-claims","peptide-buying-glossary"],"how-peptide-coupon-codes-work":["referral-links-vs-coupon-codes"],"peptide-coupon-code-not-working":["referral-links-vs-coupon-codes"],"how-to-choose-a-reliable-peptide-vendor":["how-to-verify-a-peptide-vendors-lab-claims"],"what-research-use-only-means":["peptide-buying-glossary"]}
+_LINKS={"how-to-compare-peptide-prices-per-mg":["peptide-buying-glossary"],"how-to-read-a-peptide-coa":["how-to-verify-a-peptide-vendors-lab-claims","peptide-buying-glossary","peptide-purity-vs-net-peptide-content"],"how-peptide-coupon-codes-work":["referral-links-vs-coupon-codes"],"peptide-coupon-code-not-working":["referral-links-vs-coupon-codes"],"how-to-choose-a-reliable-peptide-vendor":["how-to-verify-a-peptide-vendors-lab-claims"],"what-research-use-only-means":["peptide-buying-glossary"]}
 for _g in G2:
     for _r in _LINKS.get(_g["slug"],[]):
         if _r not in _g["related"] and len(_g["related"])<5: _g["related"].append(_r)

@@ -265,3 +265,46 @@ dict(slug="how-to-verify-a-peptide-vendors-lab-claims", title="How to Verify a P
       ("Is a named lab enough?","It is a good start, but check that the lot number and results match what you will receive.")],
  related=["how-to-read-a-peptide-coa","hplc-vs-mass-spectrometry-peptide-testing","how-to-choose-a-reliable-peptide-vendor"]),
 ]
+
+# ---- second pass, informed by what competing guides cover and where they are thin ----
+X["how-to-read-a-peptide-coa"]["secs"] += [
+ ("Tests you may see besides purity and mass",[
+  "Some certificates go beyond the two core tests. None of these is required, and a vendor that lists fewer is not automatically worse, but it helps to know what each one is for.",
+  ["Net peptide content: how much of the powder's weight is the peptide itself, as opposed to water and counter-ions. It is a different number from purity, and the two should not be confused.",
+   "Amino acid analysis: breaks the peptide down and checks that the building blocks are present in the expected ratio.",
+   "Endotoxin or sterility testing: checks for bacterial contamination markers. If a certificate includes it, look for the method and the limit it was held to.",
+   "Heavy metals or residual solvents: a screen for leftovers from manufacturing, reported only by some labs."],
+  "If a vendor lists one of these tests on a product page, ask whether it is part of the certificate for your lot, or a general claim about the brand."]),
+ ("Certificate of analysis or certificate of conformance?",[
+  "The two names sound alike but mean different things. A certificate of analysis reports measured results for a specific lot. A certificate of conformance only states that a product meets a specification, with no data behind it. If a document gives no numbers, no method and no chromatogram, treat it as the second kind, whatever the title says."]),
+ ("Observed mass versus expected mass",[
+  "Mass spectrometry reports the mass the instrument actually measured. A good certificate prints the expected mass for the stated compound next to it so you can see the gap. A small difference is normal, and the lab should say what tolerance it works to. A large gap, or a measured mass printed with no expected value, means you cannot confirm identity from the document alone."]),
+]
+X["how-to-read-a-peptide-coa"]["faq"] += [
+ ("Is a higher purity number always better?","Not by itself. Purity describes the share of the sample that is the main compound, measured by one method. A 99% figure from a certificate with no mass result, no lot number or no named lab tells you less than a 97% figure that is fully documented."),
+]
+NEW.append(dict(slug="peptide-purity-vs-net-peptide-content", title="Peptide Purity vs Net Peptide Content: Why They Differ",
+ desc="Purity and net peptide content sound similar but measure different things. Learn what each number means and why a high purity figure does not tell the whole story.",
+ quick="Purity is the share of the peptide material that is the target compound. Net peptide content is the share of the powder's total weight that is peptide at all, with the rest being water and salts. A vial can be highly pure and still contain less peptide by weight than the label suggests, which is why both numbers matter.",
+ secs=[
+ ("Two numbers, two different questions",[
+  "Imagine a sachet that holds a mix of peptide, residual water and salt left from manufacturing. Purity looks only at the peptide part and asks how much of it is the right molecule. Net peptide content looks at the whole sachet and asks how much of the weight is peptide.",
+  "A report can therefore show 98% purity and still reflect a powder in which the peptide is, say, three quarters of the weight. The remainder is not necessarily a defect. It is how freeze-dried peptide powders usually are."]),
+ ("Why this matters for price per mg",[
+  "When you divide a vial price by the milligrams on the label, you are assuming the label means milligrams of peptide. If a vendor labels by total powder weight and another labels by peptide weight, their per-mg prices are not like for like.",
+  "Most vendor pages do not state which basis they use. That is a fair question to ask, and a vendor that reports net peptide content on its certificates is giving you more to work with."]),
+ ("How to read the numbers together",[
+  ["Purity from HPLC: shows how clean the main peak is.",
+   "Identity from mass spectrometry: shows the main peak is the right molecule.",
+   "Net peptide content, where reported: shows how much of the weight is peptide.",
+   "Lot number: ties all three to the vial you receive."],
+  "If only a purity percentage is given, you have one of the four pieces. That is common, and it is a reason to be modest about what a single figure proves."]),
+ ("What you can reasonably ask a vendor",[
+  ["Is the vial labelled by peptide weight or total powder weight?",
+   "Do your certificates report net peptide content?",
+   "Which lab produced the figure, and which method did it use?"],
+  "See our guides on <a href=\"/how-to-read-a-peptide-coa.html\">reading a COA</a> and <a href=\"/how-to-compare-peptide-prices-per-mg.html\">comparing prices per mg</a> for the wider picture."]),
+ ],
+ faq=[("Is net peptide content the same as purity?","No. Purity is the share of the peptide material that is the target compound. Net peptide content is the share of the whole powder, by weight, that is peptide."),
+      ("Do all certificates report net peptide content?","No. Many show only HPLC purity and a mass result. If it matters to you, ask the vendor whether it is measured.")],
+ related=["how-to-read-a-peptide-coa","hplc-vs-mass-spectrometry-peptide-testing","how-to-compare-peptide-prices-per-mg"]))
