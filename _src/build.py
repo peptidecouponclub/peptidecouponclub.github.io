@@ -222,7 +222,7 @@ HQA=[("What is a peptide coupon code?","A promo code that takes a percentage off
  ("Are the products for human use?","No. Everything these vendors sell is for laboratory research use only, and nothing on this site is medical advice."),
  ("Do you earn money from these links?","Yes. We earn a commission on some purchases at no extra cost to you. See the affiliate disclosure page.")]
 
-cards="".join(f"""<div class="card vc"><div class="row">{logo(v)}<div><b>{E(v['name'])}</b><br>{'<span class="tag">'+E(v['scope'])+'</span>' if v['scope']!='Not confirmed' else '<span class="tag">'+str(v['pct'])+'% off</span>'}</div></div>
+cards="".join(f"""<div class="card vc"><div class="row">{logo(v)}<div><b>{E(v['name'])}</b><br>{'<span class="tag">'+E(v['scope'])+'</span>' if v['scope']!='Not confirmed' else '<span class="tag">Code listed</span>'}</div></div>
 <div><span class="big">{v['pct']}% off</span></div><p class="note" style="margin:0">{E(v['lead'])}</p>{codebox(v)}
 <div style="display:flex;gap:8px">{deal(v,'Get deal')}{('<a class="btn ghost" href="/'+v['slug']+'-coupon-code.html">Details</a>') if v['detail'] else ''}</div></div>""" for v in VS)
 ld=[{"@context":"https://schema.org","@type":"WebSite","name":BRAND,"url":url(""),"description":TAGLINE},
@@ -230,9 +230,9 @@ ld=[{"@context":"https://schema.org","@type":"WebSite","name":BRAND,"url":url(""
 h=head(f"{BRAND}: Research Peptide Coupon Codes", f"Coupon codes for {len(VALL)} research-peptide vendors, with delivery, testing lab and price-per-mg notes so you can compare before you buy.","",jsonld(ld[0])+jsonld(ld[1])+jsonld({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in HQA]}))
 h+=header()+f"""<main><section class="hero"><div class="w"><span class="pill">{len(VALL)} vendor codes listed</span>
 <h1>Peptide coupon codes, <span style="color:var(--acc)">all in one place</span></h1>
-<p class="lead">We list a small number of research-peptide vendors, and for each one we show the code, what it covers, where it ships from, who tests the product and how its prices compare. Fewer vendors, more detail.</p>
+<p class="lead">Every code here comes with what it covers, the testing lab the vendor names, the certificates it lists, and delivery details where we found them. Start with the top codes below, or open the full table to sort through all of them.</p>
 <p><a class="btn" href="/coupons.html">See all coupon codes</a> &nbsp; <a class="btn ghost" href="/guides.html">Read the guides</a></p></div></section>
-<section><div class="w"><h2 style="margin-top:0">Today's codes</h2><div class="grid">{cards}</div>
+<section><div class="w"><h2 style="margin-top:0">Top codes</h2><div class="grid">{cards}</div>
 <p class="note">Codes can change without notice. Check the discount line in your cart before you pay.</p></div></section>
 <section><div class="w two" style="margin-top:34px"><div class="card"><h3>What we compare</h3><p>Discount size and what it covers, delivery time, the named testing lab and how many certificates of analysis are listed, plus price per mg on products several vendors carry.</p></div>
 <div class="card"><h3>What we do not do</h3><p>We do not give dosing, injection or results advice. Everything sold by these vendors is for laboratory research use only.</p></div></div></section>
@@ -297,7 +297,7 @@ for v in VALL:
 {vendor_depth(v) if v['slug'] in EXS else ''}
 <div class="two"><div><h3>What stands out</h3><ul class="good">{''.join(f'<li>{E(x)}</li>' for x in v['good'])}</ul></div>
 <div><h3>Check first</h3><ul class="watch">{''.join(f'<li>{E(x)}</li>' for x in v['watch'])}</ul></div></div>
-<p class="note">Any prices mentioned are the vendor's listed prices before the code. They change often, so confirm them on the vendor's site.</p>
+<p class="note">Any prices we mention are what the vendor's site showed when we checked, and some may already include a store sale. They change often, so apply the code and confirm the total in your cart.</p>
 <h2>Questions</h2>{''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q,a in faq)}
 <h2>Other codes worth comparing</h2><div class="grid">{alt}</div>
 <p class="note" style="margin-top:20px">For laboratory research use only. We earn a commission on some purchases through the links on this page.</p></div></main>"""+footer()
@@ -370,11 +370,24 @@ simple("how-we-check-vendors","How We Check Vendors and Coupon Codes",f"How {BRA
  "<h2>4. Prices</h2><p>For widely sold compounds we record listed prices and convert them to price per mg, so you can compare vendors on one scale. Prices change often, so treat our figures as a starting point. The method is in our <a href=\"/how-to-compare-peptide-prices-per-mg.html\">price-per-mg guide</a>.</p>"
  "<h2>5. What we do not do</h2><p>We do not buy and test products ourselves, we do not guarantee any vendor, and we do not give dosing or medical advice. Everything listed is for laboratory research use only.</p>"
  "<h2>6. How vendors get listed</h2><p>A vendor appears on the site when it has an active code we can reference. Vendors where we have verified more details have their own full page. Others appear in the coupons table with the information we have, and we add detail as we confirm it. Being listed does not mean we endorse a vendor, and affiliate commissions do not change how we describe one. See our <a href=\"/disclosure.html\">affiliate disclosure</a>.</p>")
-simple("disclosure","Affiliate Disclosure",f"How {BRAND} earns money from affiliate links.",
- f"<p>Some links on {E(BRAND)} are affiliate links, marked with rel=\"sponsored\". If you buy through them we may earn a commission at no extra cost to you.</p><p>Codes and prices are checked by us but set by the vendors and can change without notice. Always confirm the discount in your cart.</p>")
-simple("privacy","Privacy Policy",f"Privacy policy for {BRAND}.",
- "<p>This site does not ask you to create an account and does not collect personal details through forms. We may use basic, privacy-friendly analytics to see which pages are read. When you click to a vendor, that vendor's own privacy policy applies.</p>")
-simple("contact","Contact",f"Contact {BRAND}.",f"<p>Found a code that no longer works, or want to suggest a vendor? Email <a href=\"mailto:{EMAIL}\">{E(EMAIL)}</a>.</p>")
+simple("disclosure","Affiliate Disclosure",f"How {BRAND} earns a commission from affiliate links, what that means for the price you pay and how it affects the vendors we list.",
+ f"<p><b>Quick answer:</b> some links on {E(BRAND)} are affiliate links. If you buy through one, the vendor may pay us a commission. It does not change the price you pay.</p>"
+ "<h2>How it works</h2><p>Links to vendors are marked as sponsored in the page code (rel=\"sponsored\"). When you click one and place an order, the vendor can tell the order came from this site and may pay us a share of the sale out of its own margin. You pay the same price as someone who went to the vendor directly.</p>"
+ "<h2>What it does not change</h2><ul><li>It does not decide which vendors we list. We list vendors that have a code and enough public information to describe.</li><li>It does not change how we describe a vendor. If documentation is thin, we say so.</li><li>It does not make a code more or less likely to work. Vendors set their own codes and can change them at any time.</li></ul>"
+ "<h2>Codes, prices and accuracy</h2><p>We collect codes and vendor details from the vendors' own programmes and pages, and we update entries when we learn something has changed. Prices and discounts are set by the vendors and can change without notice, so always confirm the discount line in your cart before you pay.</p>"
+ "<h2>Research use only</h2><p>The products these vendors sell are for laboratory research use only. Nothing on this site is medical advice. See <a href=\"/what-research-use-only-means.html\">what research use only means</a>.</p>"
+ "<h2>Questions</h2><p>If you have a question about this disclosure, use the <a href=\"/contact.html\">contact page</a>.</p>")
+simple("privacy","Privacy Policy",f"How {BRAND} handles visitor data, cookies and the third-party affiliate links on this site.",
+ "<p><b>Quick answer:</b> this site has no accounts, no forms and no sign-up. We do not ask for personal details, and we do not run advertising trackers.</p>"
+ "<h2>What we collect</h2><p>We do not collect personal information through the pages themselves. Like any website, the hosting provider may keep standard server logs, such as IP address, browser type and the pages requested, for security and operation. We do not control those logs.</p>"
+ "<h2>Cookies and analytics</h2><p>We do not currently set cookies of our own or run analytics. If we add privacy-friendly analytics later, we will update this page to say what is measured.</p>"
+ "<h2>Third-party content</h2><p>The pages load fonts from Google Fonts, which means your browser contacts Google's servers to fetch them. Google's own privacy policy applies to that request.</p>"
+ "<h2>Links to vendors</h2><p>When you click a link to a vendor, you leave this site. The vendor's own privacy policy applies from then on, and affiliate links may let the vendor set a cookie so it knows the visit came from us. We do not receive your name, email or payment details.</p>"
+ "<h2>Your choices</h2><p>You can block cookies in your browser settings, and you can decline to click affiliate links by going to a vendor's website directly. If you have a privacy question, use the <a href=\"/contact.html\">contact page</a>.</p>")
+simple("contact","Contact",f"Contact {BRAND} to report a coupon code that no longer works, correct a vendor detail or suggest a research-peptide vendor to add.",
+ f"<p><b>Quick answer:</b> email <a href=\"mailto:{EMAIL}\">{E(EMAIL)}</a> to report a code that has stopped working, correct a detail or suggest a vendor.</p>"
+ "<h2>Useful things to include</h2><ul><li>For a broken code: the vendor name, the code, what was in your cart and the message the store showed.</li><li>For a correction: the page, what is wrong and a link to the vendor page that shows the right information.</li><li>For a vendor suggestion: the vendor's website and the coupon or partner programme it offers.</li></ul>"
+ "<h2>What we cannot help with</h2><p>We are a coupon directory, not a store. We cannot track orders, process refunds or answer questions about a vendor's products, and we do not give dosing or medical advice. For anything about an order, contact the vendor directly.</p>")
 
 
 # ---------- COMPARE / BEST / PRICES ----------
