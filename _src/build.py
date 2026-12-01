@@ -160,6 +160,59 @@ EX=[_mk(t) for t in T]
 EXS={v['slug'] for v in EX}
 NOIDX='noindex,follow'
 VALL=sorted(list(V)+EX,key=lambda v:(-v['pct'],v['name']))
+INDEX_N=25
+INDEX_EX={v['slug'] for v in VALL[:INDEX_N] if v['slug'] in EXS and v.get('labs') and v.get('coas')!='None listed'}
+import statistics as _st
+def _n(c):
+    m=re.match(r"(\d+) COAs",c or "");return int(m.group(1)) if m else None
+_counts=[x for x in (_n(v.get('coas')) for v in VALL) if x]
+def vendor_depth(v):
+    nT=len(VALL);pct=v['pct'];name=v['name']
+    o=""
+    # position
+    if pct:
+        higher=sum(1 for x in VALL if x['pct']>pct);tied=sum(1 for x in VALL if x['pct']==pct and x is not v)
+        pos=f"{name} offers {pct}% off. On our list of {nT} vendors, {higher} offer a bigger percentage"+(f" and {tied} others offer the same." if tied else ".")
+        sw=sum(1 for x in VALL if x['scope']=='Sitewide');elig=sum(1 for x in VALL if x['scope'].lower().startswith('eligible'))
+        pos+=f" {sw} of the {nT} codes are sitewide and {elig} cover eligible products only; this one is {'sitewide' if v['scope']=='Sitewide' else 'limited to eligible products' if v['scope'].lower().startswith('eligible') else 'listed without a stated scope'}."
+    else:
+        pos=f"{name} lists a code but no percentage we could confirm, so we show it as an active code and rank it by name rather than size."
+    o+=f"<h2>Where {E(name)} sits on our list</h2><div class=\"prose\"><p>{E(pos)}</p></div>"
+    # worked example
+    if pct:
+        full=100*pct/100;half=50*pct/100
+        ex=f"Illustrative arithmetic: on a $100 basket, {pct}% off is ${full:.2f} off if every item qualifies."
+        if v['scope'].lower().startswith('eligible'): ex+=f" Because this code covers eligible products only, if just half the basket qualifies the saving falls to about ${half:.2f}. Check the discount line before you pay."
+        else: ex+=" Because the code is sitewide, the saving should apply to the whole cart, before shipping."
+        o+=f"<h2>What the code is worth in practice</h2><div class=\"prose\"><p>{E(ex)}</p></div>"
+    # testing
+    labs=v.get('labs');c=v.get('coas')
+    tp=[]
+    if labs and labs.lower().startswith('third-party'): tp.append(f"{name} says its products are tested by a third-party lab, but we have not recorded the lab's name. Ask the vendor which lab it is before you rely on the claim.")
+    elif labs: tp.append(f"{name} names {labs} as its testing provider. Look up the lab's own site to see what it says it tests, and match the lot number on any certificate to the product you order.")
+    n=_n(c)
+    if n and _counts:
+        med=_st.median(_counts);rk=1+sum(1 for x in _counts if x>n)
+        tp.append(f"It lists {n} certificates. Among the {len(_counts)} vendors with a count we recorded, the median is {med:g} and this vendor ranks {rk} by count. A higher count is not a quality rating; it only shows how many certificates are published.")
+    elif c=="COA library": tp.append("It publishes a library of certificates rather than a fixed number we could count. Check whether the certificates are organised by lot and whether recent lots are covered.")
+    if tp: o+=f"<h2>Testing documentation</h2><div class=\"prose\">"+"".join(f"<p>{E(t)}</p>" for t in tp)+"</div>"
+    # shared code
+    same=[x for x in VALL if x['code']==v['code'] and x is not v]
+    ask=[]
+    if labs and labs.lower().startswith('third-party'): ask.append("Which lab tests your products, and can you show the report for the lot I will receive?")
+    elif not labs: ask.append("Which lab tests your products, and where can I see the certificates?")
+    else: ask.append("Does the certificate I can see match the lot number on the product I will receive?")
+    if v['scope'].lower().startswith('eligible'): ask.append("Which products are excluded from the code?")
+    if v.get('delivery') in (None,'Not stated','—'): ask.append("How long does delivery usually take to my country, and where do you ship from?")
+    ask.append("Does the code combine with other offers or first-order discounts?")
+    note=f" The code {v['code']} is also listed for {len(same)} other vendor{'s' if len(same)!=1 else ''} on this site. That is normal for a shared partner code, and it is the discount line in your cart that tells you whether it worked." if same else ""
+    o+=f"<h2>Questions worth asking {E(name)} before you order</h2><ul>"+"".join(f"<li>{E(a)}</li>" for a in ask)+f"</ul><div class=\"prose\"><p>{E(note.strip())}</p></div>" if note else f"<h2>Questions worth asking {E(name)} before you order</h2><ul>"+"".join(f"<li>{E(a)}</li>" for a in ask)+"</ul>"
+    # similar
+    cand=[x for x in VALL if x is not v and x['scope']==v['scope']];cand.sort(key=lambda x:(abs(x['pct']-pct),x['name']));sim=cand[:3]
+    if sim:
+        li="".join(f'<li><a href="/{x["slug"]}-coupon-code.html">{E(x["name"])}</a>: {str(x["pct"])+"% off" if x["pct"] else "active code"}, {E(x["scope"].lower())}</li>' if (x["slug"] not in EXS or x["slug"] in INDEX_EX) else f'<li>{E(x["name"])}: {str(x["pct"])+"% off" if x["pct"] else "active code"}, {E(x["scope"].lower())}</li>' for x in sim)
+        o+=f"<h2>Similar offers to compare</h2><ul>{li}</ul><p class=\"note\">Compare on price per mg for the product you want, not on the percentage alone. See <a href=\"/how-to-compare-peptide-prices-per-mg.html\">how to compare prices per mg</a>.</p>"
+    return o
 VS=sorted(V,key=lambda v:-v["pct"])
 
 # ---------- HOME ----------
@@ -192,7 +245,7 @@ ALLN=len(ALL)
 _ic='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>'
 def _row(i,v):
     sub=('Top deal · ' if i<3 else '')+'View details'
-    nm=f'<a href="/{v["slug"]}-coupon-code.html">{sub}</a>' if v['slug'] not in EXS else f'<span class="sub">{"Top deal" if i<3 else "Coupon code"}</span>'
+    nm=f'<a href="/{v["slug"]}-coupon-code.html">{sub}</a>' if (v['slug'] not in EXS or v['slug'] in INDEX_EX) else f'<span class="sub">{"Top deal" if i<3 else "Coupon code"}</span>'
     nm=f'<a href="/{v["slug"]}-coupon-code.html">{sub}</a>'
     btn=(f'<a class="btn go" href="{E(v["link"])}" target="_blank" rel="sponsored noopener">Use code &#8599;</a>' if v.get("link") else '<span class="note">Enter at checkout</span>')
     return (f'<tr data-scope="{E(v["scope"])}"><td><div class="cl"><span class="rk">{i+1:02d}</span>{logo(v)}<div class="cn"><b>{E(v["name"])}</b>{nm}</div></div></td>'
@@ -234,13 +287,14 @@ for v in VALL:
     desc=(f"Use {v['code']} for {v['pct']}% off at {v['name']}{_sc}{_extra}. See what to check first." if v['pct'] else f"{v['name']} code {v['code']}: what it covers{_extra}. See what to check first.")
     if len(desc)>158: desc=(f"Use {v['code']} for {v['pct']}% off at {v['name']}{_sc}. See the testing lab, delivery and what to check first." if v['pct'] else f"{v['name']} code {v['code']}: what it covers, the testing lab and what to check first.")
     if len(desc)>158: desc=f"{v['name']} coupon code {v['code']}: what it covers and what to check first."
-    h=head(title,desc,f"{v['slug']}-coupon-code.html",fld+art+crl,robots=(NOIDX if v['slug'] in EXS else "index,follow,max-snippet:-1,max-image-preview:large"))
+    h=head(title,desc,f"{v['slug']}-coupon-code.html",fld+art+crl,robots=(NOIDX if (v['slug'] in EXS and v['slug'] not in INDEX_EX) else "index,follow,max-snippet:-1,max-image-preview:large"))
     h+=header()+f"""<main><div class="w">{cr}
 <div style="display:flex;gap:14px;align-items:center;margin:16px 0 8px">{logo(v)}<h1 style="margin:0">{E(v['name'])} coupon code</h1></div>
 <p class="prose"><b>Quick answer:</b> use <b>{E(v['code'])}</b> {('for '+str(v['pct'])+'% off') if v['pct'] else 'for a discount'} at {E(v['name'])}. {('It covers eligible products only.' if v['scope'].lower().startswith('eligible') else 'It is a sitewide code, so it applies to the whole cart.') if v['scope']!='Not confirmed' else 'Check the discount line in your cart after applying it.'} {E(v['lead'])}</p>
 <div class="two"><div class="card"><div class="big">{(str(v['pct'])+'% off') if v['pct'] else 'Active code'}</div><p class="note">{E(v['scope']) if v['scope']!='Not confirmed' else 'Use at checkout'}</p>{codebox(v)}<p style="margin:12px 0 0">{deal(v)}</p></div>
 <div class="card"><table><tbody>{'<tr><td>Ships from</td><td>'+E(v['ships'])+'</td></tr>' if v['ships']!='Not stated' else ''}{'<tr><td>Delivery quote</td><td>'+E(v['delivery'])+'</td></tr>' if v['delivery']!='Not stated' else ''}<tr><td>Testing lab</td><td>{E(v['lab'])}</td></tr><tr><td>COAs</td><td>{(('<a href="'+E(v['coa_url'])+'" target="_blank" rel="noopener nofollow">'+E(v['coas'])+'</a>') if v.get('coa_url') else E(v['coas']))}</td></tr>{'<tr><td>Catalogue</td><td>'+E(v['products'])+' products</td></tr>' if v['products']!='not stated' else ''}</tbody></table></div></div>
 {('<h2>Why it is on the list</h2><div class="prose"><p>'+E(v['why'])+'</p></div>') if v['why'] else ''}
+{vendor_depth(v) if v['slug'] in EXS else ''}
 <div class="two"><div><h3>What stands out</h3><ul class="good">{''.join(f'<li>{E(x)}</li>' for x in v['good'])}</ul></div>
 <div><h3>Check first</h3><ul class="watch">{''.join(f'<li>{E(x)}</li>' for x in v['watch'])}</ul></div></div>
 <p class="note">Any prices mentioned are the vendor's listed prices before the code. They change often, so confirm them on the vendor's site.</p>
@@ -248,7 +302,7 @@ for v in VALL:
 <h2>Other codes worth comparing</h2><div class="grid">{alt}</div>
 <p class="note" style="margin-top:20px">For laboratory research use only. We earn a commission on some purchases through the links on this page.</p></div></main>"""+footer()
     write(f"{v['slug']}-coupon-code.html",h)
-    if v['slug'] not in EXS: pages.append((f"{v['slug']}-coupon-code.html",0.8))
+    if v['slug'] not in EXS or v['slug'] in INDEX_EX: pages.append((f"{v['slug']}-coupon-code.html",0.8 if v['slug'] not in EXS else 0.6))
 
 # ---------- GUIDES ----------
 from guides_content import G2
@@ -400,7 +454,7 @@ write("favicon.svg",'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"
 write("logo.svg",'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="256" height="256" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0f6b57"/><rect x="7" y="11.5" width="26" height="17" rx="3.2" fill="#fff"/><circle cx="7" cy="20" r="2.8" fill="#0f6b57"/><circle cx="33" cy="20" r="2.8" fill="#0f6b57"/><circle cx="15.8" cy="16.6" r="1.9" fill="none" stroke="#0f6b57" stroke-width="1.7"/><circle cx="24.2" cy="23.4" r="1.9" fill="none" stroke="#0f6b57" stroke-width="1.7"/><path d="M24.6 15.4 15.4 24.6" stroke="#f0c24b" stroke-width="2.2" stroke-linecap="round"/></svg>')
 write("robots.txt",f"User-agent: *\nAllow: /\nSitemap: {url('sitemap.xml')}\n")
 llms=f"# {BRAND}\n> {TAGLINE}. Coupon codes for {len(VALL)} research-peptide vendors, with delivery, testing lab and price-per-mg notes. For laboratory research use only; no dosing or medical advice.\n\n## Coupon codes\n"
-llms+="".join(f"- [{v['name']} coupon code]({url(v['slug']+'-coupon-code.html')}): {v['pct']}% off{(' ('+v['scope'].lower()+')') if v['scope']!='Not confirmed' else ''}\n" for v in VALL if v['slug'] not in EXS)
+llms+="".join(f"- [{v['name']} coupon code]({url(v['slug']+'-coupon-code.html')}): {v['pct']}% off{(' ('+v['scope'].lower()+')') if v['scope']!='Not confirmed' else ''}\n" for v in VALL if (v['slug'] not in EXS or v['slug'] in INDEX_EX))
 llms+="\n## Comparisons\n- [Vendors compared]("+url("peptide-vendors-compared.html")+"): shipping origin and lab side by side\n- [Best coupon codes]("+url("best-peptide-coupon-codes.html")+"): best code by category\n- [Price per mg]("+url("peptide-price-per-mg.html")+"): price per mg for retatrutide, tesamorelin, IGF-1 LR3 and GLOW Blend\n"
 llms+="\n## Guides\n"+"".join(f"- [{t}]({url(s+'.html')}): {d}\n" for s,t,d,_,_ in G)
 write("llms.txt",llms)
