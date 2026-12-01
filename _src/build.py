@@ -22,9 +22,9 @@ nav a{color:var(--ink);text-decoration:none;margin-left:20px;font-size:.95rem}na
 .pill{display:inline-block;background:var(--soft);color:var(--acc2);border-radius:99px;padding:4px 12px;font-size:.8rem;font-weight:600;margin-bottom:14px}
 
 .ct{border-collapse:separate;border-spacing:0 10px;width:100%;min-width:860px}
-.ct thead th{background:linear-gradient(90deg,#0a4d3e,#0f6b57);color:#fff;font:700 .76rem "Plus Jakarta Sans","Inter",sans-serif;letter-spacing:.07em;text-transform:uppercase;padding:15px 16px;text-align:left;border:0}
+.ct thead th{background:linear-gradient(90deg,#0a4d3e,#0f6b57);color:#fff;font:700 .76rem "Plus Jakarta Sans","Inter",sans-serif;letter-spacing:.07em;text-transform:uppercase;padding:15px 10px;text-align:left;border:0}
 .ct thead th:first-child{border-radius:14px 0 0 14px}.ct thead th:last-child{border-radius:0 14px 14px 0}
-.ct tbody td{background:#fff;padding:12px 16px;vertical-align:middle;border-top:1px solid #ece8de;border-bottom:1px solid #ece8de}
+.ct tbody td{background:#fff;padding:12px 10px;vertical-align:middle;border-top:1px solid #ece8de;border-bottom:1px solid #ece8de}
 .ct tbody td:first-child{border-left:4px solid #f5a524;border-radius:14px 0 0 14px}.ct tbody td:last-child{border-radius:0 14px 14px 0;border-right:1px solid #ece8de}
 .ct tbody tr{box-shadow:0 6px 18px rgba(22,33,29,.05)}
 .cl{display:flex;align-items:center;gap:14px}.cl .rk{color:#a4aea9;font:700 .85rem "Plus Jakarta Sans",sans-serif;min-width:20px}
@@ -34,9 +34,9 @@ nav a{color:var(--ink);text-decoration:none;margin-left:20px;font-size:.95rem}na
 .code2 code{font:700 .86rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#0a4d3e;letter-spacing:.03em}
 .code2 .ic{border:0;background:var(--acc);color:#fff;width:34px;height:34px;border-radius:9px;cursor:pointer;display:grid;place-items:center;font-size:1rem;padding:0}.code2 .ic:hover{background:var(--acc2)}
 .dp{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#ffb23f,#ff8a1f);color:#fff;font:800 1rem "Plus Jakarta Sans",sans-serif;border-radius:12px;padding:9px 15px;box-shadow:0 6px 14px rgba(255,138,31,.28);white-space:nowrap}
-.st{display:inline-flex;align-items:center;gap:7px;background:#e6f6ed;color:#177a4a;border:1px solid #c5e8d3;border-radius:99px;padding:6px 14px;font-weight:600;font-size:.9rem}.st:before{content:"";width:8px;height:8px;border-radius:50%;background:#22b45e}
+.gr{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;font-weight:800;font-size:1.05rem;color:#fff}.gA{background:#177a4a}.gB{background:#2f7fb8}.gC{background:#d98a1c}.gD{background:#7b8794}.gl{display:flex;gap:14px;flex-wrap:wrap;margin:6px 0 14px;font-size:.92rem}.gl span{display:inline-flex;align-items:center;gap:6px}.gl .gr{width:24px;height:24px;font-size:.8rem;border-radius:7px}.st{display:inline-flex;align-items:center;gap:7px;background:#e6f6ed;color:#177a4a;border:1px solid #c5e8d3;border-radius:99px;padding:6px 14px;font-weight:600;font-size:.9rem}.st:before{content:"";width:8px;height:8px;border-radius:50%;background:#22b45e}
 .btn.go{background:var(--acc);padding:13px 20px;border-radius:12px;box-shadow:0 8px 18px rgba(15,107,87,.25);white-space:nowrap}
-.ct td.of{color:var(--ink);font-size:1rem}
+.ct td.of{color:var(--ink);font-size:.95rem}.ct .st{padding:5px 10px;font-size:.85rem}.ct .btn.go{padding:11px 14px;white-space:nowrap}.ct .cn .sub,.ct .cn a{white-space:nowrap}
 .lg{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:10px;background:#e8efe6;color:#2f5d3a;font:800 1.05rem 'Plus Jakarta Sans',sans-serif;flex:none}
 .btn{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;font-weight:600;border-radius:10px;padding:11px 20px;border:0;cursor:pointer;font-size:.95rem}
 .btn:hover{background:var(--acc2)}.btn.ghost{background:transparent;color:var(--acc2);border:1.5px solid var(--acc)}
@@ -166,6 +166,36 @@ import statistics as _st
 def _n(c):
     m=re.match(r"(\d+) COAs",c or "");return int(m.group(1)) if m else None
 _counts=[x for x in (_n(v.get('coas')) for v in VALL) if x]
+def grade(v):
+    parts=[];s=0
+    lab=(v.get('labs') or v.get('lab') or '').strip();ll=lab.lower()
+    if not lab or ll.startswith('not named (says') or ll.startswith('not'):
+        p=1 if ll.startswith('not named (says') else 0;why="Says tests are independent but names no lab" if p else "No testing lab named"
+    elif ll.startswith('third-party'): p=1;why="Mentions a third-party lab without naming it"
+    else: p=3;why="Names its testing lab"
+    parts.append(("Testing lab",p,3,why));s+=p
+    c=str(v.get('coas') or '').strip();cl=c.lower();m=re.match(r"(\d+)",c)
+    if m:
+        n=int(m.group(1));p=3 if n>=10 else 2 if n>=3 else 1;why=f"Lists {n} certificate{'s' if n!=1 else ''}"
+    elif any(k in cl for k in ('library','archive','portal','every','published','filed','site')): p=2;why="Publishes certificates on its site"
+    else: p=0;why="No certificates found"
+    parts.append(("Certificates",p,3,why));s+=p
+    d=str(v.get('delivery') or '')
+    p=2 if (re.search(r"\d",d) or 'same' in d.lower()) else 0
+    parts.append(("Delivery information",p,2,"Gives a delivery or dispatch estimate" if p else "No delivery estimate recorded"));s+=p
+    sh=str(v.get('ships') or '')
+    p=1 if sh and sh not in ('Not stated','Not listed','\u2014') else 0
+    parts.append(("Shipping origin",p,1,"States where it ships from" if p else "Shipping origin not recorded"));s+=p
+    p=1 if v.get('scope')!='Not confirmed' else 0
+    parts.append(("Clear code terms",p,1,"States what the code covers" if p else "Scope of the code not stated"));s+=p
+    L='A' if s>=9 else 'B' if s>=6 else 'C' if s>=4 else 'D'
+    return s,L,parts
+def gbadge(v):
+    s,L,_=grade(v);return f'<span class="gr g{L}" title="Transparency grade {L} ({s}/10)">{L}</span>'
+def grade_box(v):
+    s,L,parts=grade(v)
+    rows="".join(f"<tr><td>{E(a)}</td><td>{E(w)}</td><td>{p}/{m}</td></tr>" for a,p,m,w in parts)
+    return f'<h2>Transparency grade: {L}</h2><div class="card" style="margin-bottom:26px"><div style="display:flex;gap:14px;align-items:center"><span class="gr g{L}" style="width:48px;height:48px;font-size:1.5rem">{L}</span><div><b>{s} out of 10</b><br><span class="note">How much {E(v["name"])} documents about testing and shipping. Not a rating of product quality or safety.</span></div></div><table style="margin-top:12px"><tbody>{rows}</tbody></table><p class="note">The grade is not affected by discounts or commissions. <a href="/how-we-check-vendors.html#grade">How it is scored</a>.</p></div>'
 def vendor_depth(v):
     nT=len(VALL);pct=v['pct'];name=v['name']
     o=""
@@ -222,7 +252,7 @@ HQA=[("What is a peptide coupon code?","A promo code that takes a percentage off
  ("Are the products for human use?","No. Everything these vendors sell is for laboratory research use only, and nothing on this site is medical advice."),
  ("Do you earn money from these links?","Yes. We earn a commission on some purchases at no extra cost to you. See the affiliate disclosure page.")]
 
-cards="".join(f"""<div class="card vc"><div class="row">{logo(v)}<div><b>{E(v['name'])}</b><br>{'<span class="tag">'+E(v['scope'])+'</span>' if v['scope']!='Not confirmed' else '<span class="tag">Code listed</span>'}</div></div>
+cards="".join(f"""<div class="card vc"><div class="row">{logo(v)}<div><b>{E(v['name'])}</b> {gbadge(v)}<br>{'<span class="tag">'+E(v['scope'])+'</span>' if v['scope']!='Not confirmed' else '<span class="tag">Code listed</span>'}</div></div>
 <div><span class="big">{v['pct']}% off</span></div><p class="note" style="margin:0">{E(v['lead'])}</p>{codebox(v)}
 <div style="display:flex;gap:8px">{deal(v,'Get deal')}{('<a class="btn ghost" href="/'+v['slug']+'-coupon-code.html">Details</a>') if v['detail'] else ''}</div></div>""" for v in VS)
 ld=[{"@context":"https://schema.org","@type":"WebSite","name":BRAND,"url":url(""),"description":TAGLINE},
@@ -251,15 +281,17 @@ def _row(i,v):
     return (f'<tr data-scope="{E(v["scope"])}"><td><div class="cl"><span class="rk">{i+1:02d}</span>{logo(v)}<div class="cn"><b>{E(v["name"])}</b>{nm}</div></div></td>'
       f'<td><div class="code2"><code>{E(v["code"])}</code><button type="button" class="ic" data-copy="{E(v["code"])}" aria-label="Copy code {E(v["code"])}">{_ic}</button></div></td>'
       f'<td><span class="dp">{(str(v["pct"])+"% Off") if v["pct"] else "Active code"}</span></td>'
-      f'<td class="of">{E(v["scope"]) if v["scope"]!="Not confirmed" else "&mdash;"}</td><td><span class="st">Active</span></td><td>{btn}</td></tr>')
+      f'<td class="of">{E(v["scope"]) if v["scope"]!="Not confirmed" else "&mdash;"}</td><td>{gbadge(v)}</td><td><span class="st">Active</span></td><td>{btn}</td></tr>')
 rows="".join(_row(i,v) for i,v in enumerate(ALL))
 ld=jsonld({"@context":"https://schema.org","@type":"ItemList","name":f"Research peptide coupon codes","itemListElement":[{"@type":"ListItem","position":i+1,"name":f"{v['name']} coupon code","url":url(f"{v['slug']}-coupon-code.html")} for i,v in enumerate([x for x in VALL if x['slug'] not in EXS])]})
 cr,crl=crumbs([("Home","/"),("Coupons",None)])
 h=head(f"Peptide Coupon Codes: {ALLN} Vendors Compared | {BRAND}",f"Current peptide coupon codes for {ALLN} research vendors. Compare discount size, what each code covers, delivery time and testing documentation in one table.","coupons.html",ld+crl)
 h+=header()+f"""<main><div class="w">{cr}<h1 style="margin-top:14px">Peptide coupon codes, side by side</h1>
 <p class="prose"><b>Quick answer:</b> every code below is listed with its discount, what it covers and a link to the vendor's page. Sitewide means the whole cart; eligible products means only some items qualify. The first three rows are the biggest discounts. Use the filter to narrow the list.</p>
+<div class="gl"><b>Transparency grade:</b><span><i class="gr gA">A</i> 9-10 well documented</span><span><i class="gr gB">B</i> 6-8 good</span><span><i class="gr gC">C</i> 4-5 partial</span><span><i class="gr gD">D</i> 0-3 little published</span></div>
+<p class="note">The grade shows how much a vendor documents about testing and shipping. It is not a rating of product quality or safety, and it is not affected by discounts or commissions. <a href="/how-we-check-vendors.html#grade">How it is scored</a>.</p>
 <div class="filters"><button class="on" data-filter="all">All</button>{''.join('<button data-filter="'+sc+'">'+sc+'</button>' for sc in ['Sitewide','Eligible products'] if any(v['scope']==sc for v in V))}</div>
-<div class="scroll"><table class="ct"><thead><tr><th>Vendor</th><th>Coupon code</th><th>Discount</th><th>Offer</th><th>Status</th><th></th></tr></thead><tbody>{rows}</tbody></table></div>
+<div class="scroll"><table class="ct"><thead><tr><th>Vendor</th><th>Coupon code</th><th>Discount</th><th>Offer</th><th>Grade</th><th>Status</th><th></th></tr></thead><tbody>{rows}</tbody></table></div>
 <p class="note">Codes can change, so check the discount line in your cart before you pay.</p>
 <h2>What the columns mean</h2><div class="prose"><p><b>Coupon code</b> is what you type at checkout. <b>Discount</b> is the percentage the vendor states; some vendors do not state one, so we show "Active code". <b>Offer</b> says whether it applies to the whole cart or only eligible products. <b>Status</b> means the code was listed as live when we last checked, but vendors can change or end codes without notice, so look for the discount line in your cart before you pay.</p>
 <p>Each vendor has a details page with the testing lab it names, certificates it lists and delivery information where we found it. We do not rank vendors on quality. The order of the table is by discount size only.</p></div>
@@ -294,6 +326,7 @@ for v in VALL:
 <div class="two"><div class="card"><div class="big">{(str(v['pct'])+'% off') if v['pct'] else 'Active code'}</div><p class="note">{E(v['scope']) if v['scope']!='Not confirmed' else 'Use at checkout'}</p>{codebox(v)}<p style="margin:12px 0 0">{deal(v)}</p></div>
 <div class="card"><table><tbody>{'<tr><td>Ships from</td><td>'+E(v['ships'])+'</td></tr>' if v['ships']!='Not stated' else ''}{'<tr><td>Delivery quote</td><td>'+E(v['delivery'])+'</td></tr>' if v['delivery']!='Not stated' else ''}<tr><td>Testing lab</td><td>{E(v['lab'])}</td></tr><tr><td>COAs</td><td>{(('<a href="'+E(v['coa_url'])+'" target="_blank" rel="noopener nofollow">'+E(v['coas'])+'</a>') if v.get('coa_url') else E(v['coas']))}</td></tr>{'<tr><td>Catalogue</td><td>'+E(v['products'])+' products</td></tr>' if v['products']!='not stated' else ''}</tbody></table></div></div>
 {('<h2>Why it is on the list</h2><div class="prose"><p>'+E(v['why'])+'</p></div>') if v['why'] else ''}
+{grade_box(v)}
 {vendor_depth(v) if v['slug'] in EXS else ''}
 <div class="two"><div><h3>What stands out</h3><ul class="good">{''.join(f'<li>{E(x)}</li>' for x in v['good'])}</ul></div>
 <div><h3>Check first</h3><ul class="watch">{''.join(f'<li>{E(x)}</li>' for x in v['watch'])}</ul></div></div>
@@ -366,6 +399,7 @@ simple("how-we-check-vendors","How We Check Vendors and Coupon Codes",f"How {BRA
  "<p><b>Quick answer:</b> For each vendor we check the coupon code and what it covers, the shipping origin and delivery estimate, the testing lab named and the certificates listed, and the prices of products several vendors carry. Where we cannot confirm something, we say so.</p>"
  "<h2>1. The coupon code</h2><p>We record the code, the percentage and whether it is sitewide or limited to eligible products. We take codes from the vendors' partner programmes and check what each one covers against the vendor's own page. We have not tested every code on a live order. Vendors control their codes and can change them at any time, so always confirm the discount line before you pay.</p>"
  "<h2>2. Testing documents</h2><p>We look for the lab a vendor names and the certificates of analysis it lists. We note the lab and the number of certificates when we find them. These details come from vendor pages and public summaries of them, so they can lag behind a vendor's latest changes. This is not a rating of quality: a certificate only describes the batch it was run on. Our guides on <a href=\"/how-to-read-a-peptide-coa.html\">reading a COA</a> and <a href=\"/hplc-vs-mass-spectrometry-peptide-testing.html\">HPLC vs mass spectrometry</a> explain what to look for.</p>"
+ "<h2 id=\"grade\">Transparency grade</h2><p>Each vendor gets a grade from A to D that shows how much it documents, out of 10 points. It rewards a named testing lab (up to 3), published certificates (up to 3, with only 1 or 2 listed earning less), a delivery estimate (2), a stated shipping origin (1) and clear code terms (1). A is 9 to 10 points, B is 6 to 8, C is 4 to 5 and D is 0 to 3.</p><p>The grade measures transparency only. It says nothing about product quality or safety, and it is not affected by discount size or by whether we earn a commission. It uses the details we have recorded, so a vendor with missing information may score lower than it would with a fuller check. If you can show us a vendor documents more than we have recorded, tell us and we will update it.</p>"
  "<h2>3. Shipping</h2><p>We note where the vendor ships from and the delivery estimate it gives. Read the vendor's own terms for dispatch cutoffs, customs and fees. See our <a href=\"/peptide-shipping-times-and-customs.html\">shipping guide</a>.</p>"
  "<h2>4. Prices</h2><p>For widely sold compounds we record listed prices and convert them to price per mg, so you can compare vendors on one scale. Prices change often, so treat our figures as a starting point. The method is in our <a href=\"/how-to-compare-peptide-prices-per-mg.html\">price-per-mg guide</a>.</p>"
  "<h2>5. What we do not do</h2><p>We do not buy and test products ourselves, we do not guarantee any vendor, and we do not give dosing or medical advice. Everything listed is for laboratory research use only.</p>"
