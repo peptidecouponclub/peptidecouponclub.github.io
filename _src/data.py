@@ -19,7 +19,7 @@ V = [
      ("Where does Ascension Peptides ship from?","The United States, with a quoted delivery time of 2–5 days.")]),
  dict(slug="peptix-usa", name="Peptix USA", code="ALICEROS-WREW", pct=25, scope="Sitewide",
   link="https://peptixusa.com/?ref=aliceros-wrew", ships="United States", delivery="3–5 days",
-  lab="ILS Labs, Vanguard Laboratory and Freedom Diagnostics", coas="4", products="about 6",
+  lab="ILS Labs and Freedom Diagnostics", coas="8", products="about 6",
   lead="A very small store with the lowest retatrutide and tesamorelin prices we found.",
   good=["Retatrutide 10 mg is $4.42 per mg, the cheapest of 7 vendors, against a $7.20 median.",
         "Tesamorelin 10 mg is $4.65 per mg, also lowest of 7.",
@@ -27,18 +27,18 @@ V = [
   watch=["Only about six products, so it suits a shopper who wants exactly those items."],
   why="If retatrutide or tesamorelin is the whole shopping list, this is the first price to check. If you need anything else, you will probably end up elsewhere.",
   q=[("What does the Peptix USA code take off?","25% off the whole cart, according to the vendor."),
-     ("Which labs does Peptix USA name?","ILS Labs, Vanguard Laboratory and Freedom Diagnostics, with 4 certificates listed.")]),
+     ("Which labs does Peptix USA name?","ILS Labs and Freedom Diagnostics, with 8 reports covering 6 products listed on its certificates page.")]),
  dict(slug="amino-club", name="Amino Club", code="PEPGRADING", pct=20, scope="Sitewide",
   link="https://aminoclub.com/?utm_source=affiliate_marketing&code=PEPGRADING&ref=PEPGRADING", ships="United States", delivery="1–4 days",
-  lab="ILS Labs", coas="1", products="about 20",
-  lead="Standout pricing on IGF-1 LR3, with thin test documentation.",
+  lab="ILS Labs", coas="173", products="about 20",
+  lead="Standout pricing on IGF-1 LR3, backed by a large public certificate library.",
   good=["IGF-1 LR3 1 mg is $35, the lowest of 10 vendors (the middle is $88.99).",
         "BPC-157 + TB-500 10 mg works out at $5.20 per mg, lowest of 6.",
         "Quoted delivery of 1–4 days from the United States."],
-  watch=["Only one certificate of analysis is listed, so request the report for your exact product and lot."],
-  why="Clear price leader on one compound. The weak spot is paperwork, which is easy to check before you order and worth doing.",
+  watch=["The certificate library is large, so search it for your exact product and lot before ordering."],
+  why="Clear price leader on one compound, with a searchable library of lot-level lab reports from ILS Laboratories.",
   q=[("Can the Amino Club code be combined with other offers?","The vendor says it can, but test it in your cart because offers change."),
-     ("How many COAs does Amino Club list?","One, from ILS Labs. Ask for the report that matches your product.")]),
+     ("How many lab reports does Amino Club publish?","Its certificates page lists 173 reports across 51 compounds, from ILS Laboratories. Match the lot number to your vial.")]),
  dict(slug="axis-peptide-labs", name="Axis Peptide Labs", code="PEPTIDEGRADING", pct=20, scope="Eligible products",
   link="https://axispeptidelabs.com/ref/PEPTIDEGRADING/?ref=PEPTIDEGRADING", ships="United States", delivery="2 days",
   lab="Freedom Diagnostics and Janoshik Analytical", coas="20", products="about 28",
@@ -632,3 +632,11 @@ for _t in T:
 
 for _t in T:
     if _t["slug"]=="purity-peptides": _t["link"]="https://puritypeptidesllc.com/?utm_source=peptidegrading&utm_medium=referral&ref=PEPGRADING"
+
+# ---- Facts re-checked on vendors' own sites (certificates / shipping pages) ----
+_VER = {
+ "my-peptides": dict(delivery="Same-day UK dispatch; about 3 working days", ships="United Kingdom"),
+}
+for _t in T:
+    _x=_VER.get(_t["slug"])
+    if _x: _t.update(_x)
