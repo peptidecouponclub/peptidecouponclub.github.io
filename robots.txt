@@ -1,4 +1,2 @@
 User-agent: *
-Allow: /
-
-Sitemap: https://peptidediscount.github.io/sitemap.xml
+Disallow: /
