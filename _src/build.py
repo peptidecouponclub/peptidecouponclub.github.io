@@ -34,7 +34,7 @@ nav a{color:var(--ink);text-decoration:none;margin-left:20px;font-size:.95rem}na
 .code2 code{font:700 .86rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#0a4d3e;letter-spacing:.03em}
 .code2 .ic{border:0;background:var(--acc);color:#fff;width:34px;height:34px;border-radius:9px;cursor:pointer;display:grid;place-items:center;font-size:1rem;padding:0}.code2 .ic:hover{background:var(--acc2)}
 .dp{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#ffb23f,#ff8a1f);color:#fff;font:800 1rem "Plus Jakarta Sans",sans-serif;border-radius:12px;padding:9px 15px;box-shadow:0 6px 14px rgba(255,138,31,.28);white-space:nowrap}
-.gr{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;font-weight:800;font-size:1.05rem;color:#fff}.gA{background:#177a4a}.gB{background:#2f7fb8}.gC{background:#d98a1c}.gD{background:#7b8794}.gl{display:flex;gap:14px;flex-wrap:wrap;margin:6px 0 14px;font-size:.92rem}.gl span{display:inline-flex;align-items:center;gap:6px}.gl .gr{width:24px;height:24px;font-size:.8rem;border-radius:7px}.st{display:inline-flex;align-items:center;gap:7px;background:#e6f6ed;color:#177a4a;border:1px solid #c5e8d3;border-radius:99px;padding:6px 14px;font-weight:600;font-size:.9rem}.st:before{content:"";width:8px;height:8px;border-radius:50%;background:#22b45e}
+.gcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px;margin:12px 0 30px}.gc{position:relative;background:#fff;border:1px solid #ece8de;border-radius:18px;padding:20px;box-shadow:0 8px 24px rgba(22,33,29,.06);overflow:hidden}.gc:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--bar,#ddd)}.gc.m1{--bar:linear-gradient(90deg,#f5c542,#e8a317)}.gc.m2{--bar:linear-gradient(90deg,#c9d0d8,#8e99a6)}.gc.m3{--bar:linear-gradient(90deg,#e0a46b,#b8702f)}.gc .top{display:flex;align-items:center;gap:12px}.gc .top img,.gc .top .lg{width:40px;height:40px;border-radius:10px;flex:none}.gc h3{margin:0;font-size:1.1rem;flex:1}.medal{width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:.8rem;flex:none;background:#9aa5a0}.medal.m1{background:radial-gradient(circle at 30% 30%,#ffe48a,#d9980f)}.medal.m2{background:radial-gradient(circle at 30% 30%,#eef1f4,#8e99a6)}.medal.m3{background:radial-gradient(circle at 30% 30%,#f0c08f,#a8601f)}.gc .sc{display:flex;align-items:baseline;gap:10px;margin:14px 0 4px}.gc .sc b{font:800 2.6rem/1 "Plus Jakarta Sans","Inter",sans-serif;letter-spacing:-.02em}.gc .sc small{color:var(--mut);font-weight:600}.gc .band{display:inline-block;border-radius:99px;padding:3px 10px;font-weight:700;font-size:.8rem;color:#fff}.gc .meta{color:var(--mut);font-size:.92rem;margin:8px 0 12px}.gc .acts{display:flex;gap:10px;align-items:center;border-top:1px solid #ece8de;padding-top:12px;flex-wrap:wrap}.gc .acts .btn{padding:8px 11px;font-size:.9rem;white-space:nowrap}.gc .acts{gap:8px}.gc .dpl{font-weight:700;color:#b25e00}.bh{display:flex;align-items:center;gap:12px;margin:26px 0 4px}.bh .gr{width:34px;height:34px}.gr{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;font-weight:800;font-size:1.05rem;color:#fff}.gA{background:#177a4a}.gB{background:#2f7fb8}.gC{background:#d98a1c}.gD{background:#7b8794}.gl{display:flex;gap:14px;flex-wrap:wrap;margin:6px 0 14px;font-size:.92rem}.gl span{display:inline-flex;align-items:center;gap:6px}.gl .gr{width:24px;height:24px;font-size:.8rem;border-radius:7px}.st{display:inline-flex;align-items:center;gap:7px;background:#e6f6ed;color:#177a4a;border:1px solid #c5e8d3;border-radius:99px;padding:6px 14px;font-weight:600;font-size:.9rem}.st:before{content:"";width:8px;height:8px;border-radius:50%;background:#22b45e}
 .btn.go{background:var(--acc);padding:13px 20px;border-radius:12px;box-shadow:0 8px 18px rgba(15,107,87,.25);white-space:nowrap}
 .ct td.of{color:var(--ink);font-size:.95rem}.ct .st{padding:5px 10px;font-size:.85rem}.ct .btn.go{padding:11px 14px;white-space:nowrap}.ct .cn .sub,.ct .cn a{white-space:nowrap}
 .lg{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:10px;background:#e8efe6;color:#2f5d3a;font:800 1.05rem 'Plus Jakarta Sans',sans-serif;flex:none}
@@ -96,7 +96,7 @@ def head(title, desc, path, extra="", robots="index,follow,max-snippet:-1,max-im
 
 def header():
     return f"""<header class="top"><div class="w"><a class="brand" href="/"><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="32" height="32" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0f6b57"/><rect x="7" y="11.5" width="26" height="17" rx="3.2" fill="#fff"/><circle cx="7" cy="20" r="2.8" fill="#0f6b57"/><circle cx="33" cy="20" r="2.8" fill="#0f6b57"/><circle cx="15.8" cy="16.6" r="1.9" fill="none" stroke="#0f6b57" stroke-width="1.7"/><circle cx="24.2" cy="23.4" r="1.9" fill="none" stroke="#0f6b57" stroke-width="1.7"/><path d="M24.6 15.4 15.4 24.6" stroke="#f0c24b" stroke-width="2.2" stroke-linecap="round"/></svg></span>{E(BRAND)}</a>
-<nav><a href="/coupons.html">Coupons</a><a href="/peptide-vendors-compared.html">Compare</a><a href="/peptide-price-per-mg.html">Prices</a><a href="/guides.html">Guides</a></nav></div></header>"""
+<nav><a href="/coupons.html">Coupons</a><a href="/peptide-vendors-compared.html">Compare</a><a href="/peptide-price-per-mg.html">Prices</a><a href="/vendor-grades.html">Grades</a><a href="/guides.html">Guides</a></nav></div></header>"""
 
 def footer():
     return f"""<footer><div class="w"><p class="fl"><a href="/about.html">About</a><a href="/guides.html">Guides</a><a href="/how-we-check-vendors.html">How we check vendors</a><a href="/disclosure.html">Affiliate disclosure</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></p>
@@ -387,6 +387,45 @@ def simple(slug,title,desc,body):
     cr,crl=crumbs([("Home","/"),(title,None)])
     h=head(f"{title} | {BRAND}",desc,slug+".html",crl)+header()+f'<main><div class="w prose">{cr}<h1 style="margin-top:14px">{E(title)}</h1>{body}</div></main>'+footer()
     write(slug+".html",h); pages.append((slug+".html",0.4))
+
+# ---------- GRADES LEADERBOARD ----------
+def _gkey(v):
+    s,L,parts=grade(v);n=_n(v.get('coas')) or 0
+    return (-s,-n,v['name'].lower())
+_bands=[("A","9 to 10 points","Well documented"),("B","6 to 8 points","Good documentation"),("C","4 to 5 points","Partial documentation"),("D","0 to 3 points","Little published")]
+def _gcard(rank,v):
+    s,L,parts=grade(v)
+    top=(L=="A" and rank<=3)
+    medal=f'<span class="medal m{rank}" aria-hidden="true">{rank}</span>' if top else f'<span class="medal" aria-hidden="true">#{rank}</span>'
+    cls=f' m{rank}' if top else ''
+    d={a:w for a,p,m,w in parts}
+    meta=f"{d['Testing lab']}. {d['Certificates']}. {d['Delivery information']}."
+    detail=f'<a class="btn ghost" href="/{v["slug"]}-coupon-code.html">View details</a>'
+    use=(f'<a class="btn" href="{E(v["link"])}" target="_blank" rel="sponsored noopener">Use code</a>' if v.get("link") else '')
+    dp=(str(v['pct'])+'% off') if v['pct'] else 'Active code'
+    return f'<div class="gc{cls}"><div class="top">{medal}{logo(v)}<h3>{E(v["name"])}</h3></div><div class="sc"><b>{s}</b><small>/ 10</small><span class="band g{L}">Band {L}</span></div><p class="meta">{E(meta)}</p><div class="acts"><span class="dpl">{dp}</span>{detail}{use}</div></div>'
+sections="";itl=[];pos=0
+for L,rng,lbl in _bands:
+    vs=sorted([v for v in VALL if grade(v)[1]==L],key=_gkey)
+    if not vs: continue
+    cards="".join(_gcard(i+1,v) for i,v in enumerate(vs))
+    sections+=f'<div class="bh"><span class="gr g{L}">{L}</span><b>{lbl}</b><span class="note">{rng} &middot; {len(vs)} vendor{"s" if len(vs)!=1 else ""}</span></div><div class="gcards">{cards}</div>'
+    for v in vs:
+        pos+=1;itl.append({"@type":"ListItem","position":pos,"name":v["name"],"url":url(f"{v['slug']}-coupon-code.html")})
+GQA=[("What is the transparency grade?","A score out of 10 for how much a vendor documents about its testing and shipping: a named lab, published certificates, a delivery estimate, a stated shipping origin and clear code terms."),
+ ("Is a high grade a guarantee of quality?","No. The grade measures documentation, not product quality or safety. A certificate only describes the lot it was run on, so read it and match the lot number."),
+ ("Do discounts or commissions change the grade?","No. The score uses only the five documentation checks. Vendors with the same score are ordered by how many certificates they list, then by name."),
+ ("Why did a vendor get a low grade?","Usually because we have not recorded a named lab, certificates or a delivery estimate for it. If you can show it publishes more, tell us on the contact page and we will update it.")]
+gcr,gcrl=crumbs([("Home","/"),("Grades",None)])
+gh=head("Peptide Vendor Transparency Grades, Ranked",f"A to D transparency grades for {len(VALL)} research-peptide vendors, based on named labs, published certificates, delivery details and clear code terms.","vendor-grades.html",jsonld({"@context":"https://schema.org","@type":"ItemList","name":"Peptide vendor transparency grades","itemListElement":itl[:50]})+jsonld({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in GQA]})+gcrl)+header()
+gh+=f"""<main><div class="w">{gcr}<h1 style="margin-top:14px">Vendor transparency grades</h1>
+<p class="prose"><b>Quick answer:</b> every vendor is scored out of 10 for how much it documents about testing and shipping, then placed in band A, B, C or D. Within a band, vendors are ordered by score, then by how many certificates they list. The grade is not a rating of product quality and is not affected by discounts or commissions.</p>
+<div class="card" style="margin:14px 0"><b>How the 10 points are earned</b><table style="margin-top:8px"><tbody><tr><td>Names its testing lab</td><td>up to 3</td></tr><tr><td>Publishes certificates</td><td>up to 3</td></tr><tr><td>Gives a delivery estimate</td><td>2</td></tr><tr><td>States where it ships from</td><td>1</td></tr><tr><td>States what the code covers</td><td>1</td></tr></tbody></table><p class="note">Full method on <a href="/how-we-check-vendors.html#grade">how we check vendors</a>.</p></div>
+{sections}
+<h2>Questions</h2>{''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q,a in GQA)}
+<p class="note">For laboratory research use only. Not medical advice. Grades use the details we have recorded and can lag behind a vendor's latest changes.</p></div></main>"""+footer()
+write("vendor-grades.html",gh); pages.append(("vendor-grades.html",0.8))
+
 simple("about","About",f"About {BRAND}: an independent coupon directory for research-peptide vendors, how we choose vendors and how we make money.",
  f"<p><b>Quick answer:</b> {E(BRAND)} is an independent directory of coupon codes for research-peptide vendors. We list a code only with the facts we have found about the vendor: what the code covers, where it ships from, which lab tests its products and how its prices compare.</p>"
  "<h2>What we do</h2><p>We collect current coupon codes, check what each one applies to, and record the vendor details that help you decide: shipping origin and delivery estimates, the testing lab named, and the certificates listed. For products several vendors carry, we compare price per mg so you can see how a vendor sits against the middle of the market.</p>"
