@@ -1,7 +1,7 @@
 # Brand + vendor data. Change BRAND/DOMAIN here and rebuild; nothing else needs editing.
 BRAND = "Peptide Coupon Club"
 SHORT = "PCC"
-DOMAIN = "https://peptidecouponclub.com"   # working placeholder, set the real domain later
+DOMAIN = "https://peptidecouponclub.github.io"
 TAGLINE = "Verified research-peptide coupon codes, with the numbers behind them"
 EMAIL = "hello@peptidecouponclub.com"      # placeholder
 
