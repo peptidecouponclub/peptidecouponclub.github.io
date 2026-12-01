@@ -89,6 +89,7 @@ def head(title, desc, path, extra="", robots="index,follow,max-snippet:-1,max-im
     sfx=" | "+BRAND
     if len(title)>60 and title.endswith(sfx): title=title[:-len(sfx)]
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-site-verification" content="utunm33nXn_7o7hyPgfJy0zD3kIU_fuN4-B3JGvMOE4" />
 <title>{E(title)}</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{url(path)}">
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{url(path)}"><meta name="twitter:card" content="summary">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="robots" content="{robots}">
