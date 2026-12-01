@@ -1,4 +1,4 @@
-import os, html, json, shutil, sys
+import re, os, html, json, shutil, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from data import *
 
@@ -252,12 +252,27 @@ for v in VALL:
 
 # ---------- GUIDES ----------
 from guides_content import G2
+from guides_extra import X as _X, NEW as _NEW
+for _g in G2:
+    _e=_X.get(_g["slug"])
+    if _e: _g["secs"]=_g["secs"]+_e["secs"]; _g["faq"]=_g["faq"]+_e["faq"]
+G2.extend(_NEW)
+_LINKS={"how-to-compare-peptide-prices-per-mg":["peptide-buying-glossary"],"how-to-read-a-peptide-coa":["how-to-verify-a-peptide-vendors-lab-claims","peptide-buying-glossary"],"how-peptide-coupon-codes-work":["referral-links-vs-coupon-codes"],"peptide-coupon-code-not-working":["referral-links-vs-coupon-codes"],"how-to-choose-a-reliable-peptide-vendor":["how-to-verify-a-peptide-vendors-lab-claims"],"what-research-use-only-means":["peptide-buying-glossary"]}
+for _g in G2:
+    for _r in _LINKS.get(_g["slug"],[]):
+        if _r not in _g["related"] and len(_g["related"])<5: _g["related"].append(_r)
 GT={g["slug"]:g for g in G2}
+_A=re.compile(r'<a href="(/[a-z0-9\-\.]+)">(.*?)</a>')
+def rich(s):
+    o="";i=0
+    for m in _A.finditer(s):
+        o+=E(s[i:m.start()])+f'<a href="{m.group(1)}">{E(m.group(2))}</a>';i=m.end()
+    return o+E(s[i:])
 def blocks_html(bl):
     o=""
     for b in bl:
-        if isinstance(b,str): o+=f"<p>{E(b)}</p>"
-        else: o+="<ul>"+"".join(f"<li>{E(x)}</li>" for x in b)+"</ul>"
+        if isinstance(b,str): o+=f"<p>{rich(b)}</p>"
+        else: o+="<ul>"+"".join(f"<li>{rich(x)}</li>" for x in b)+"</ul>"
     return o
 gcards=""
 for g in G2:
